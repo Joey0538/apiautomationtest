@@ -1,0 +1,49 @@
+{
+  "name": "apiautomationtest",
+  "version": "1.0.0",
+  "description": "Rocket.Chat API and WebSocket automation tests",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test --reporter=line",
+    "test:unit": "npx playwright test tests/unit/ --reporter=line",
+    "test:integration": "npx playwright test tests/integration/ --reporter=line",
+    "test:connection": "npx playwright test tests/unit/connection/ --reporter=line",
+    "test:disconnect": "npx playwright test tests/unit/connection/websocket-disconnect.spec.ts --reporter=line",
+    "test:dual-user": "npx playwright test tests/integration/dual-user/ --reporter=line",
+    "test:api-websocket": "npx playwright test tests/integration/api-websocket/ --reporter=line",
+    "test:message-scenarios": "npx playwright test tests/integration/api-websocket/message-sending-scenarios.spec.ts --reporter=line",
+    "test:simple-api": "npx playwright test tests/integration/api-websocket/simple-api-websocket.spec.ts --reporter=line",
+    "test:comprehensive": "npx playwright test tests/integration/message-scenarios/comprehensive-scenarios.spec.ts --reporter=line",
+    "test:headed": "npx playwright test --headed",
+    "test:debug": "npx playwright test --debug",
+    "test:allure": "npx playwright test",
+    "allure:generate": "npx allure generate ./allure-results -o ./allure-report --clean",
+    "allure:open": "npx allure open ./allure-report",
+    "allure:serve": "npx allure serve ./allure-results",
+    "test:report": "npm run test:allure && npm run allure:generate && npm run allure:open",
+    "typecheck": "tsc --noEmit",
+    "purge": "find . -name '*.js' -not -path './node_modules/*' -not -name 'playwright.config.js' -delete"
+  },
+  "keywords": [
+    "rocket.chat",
+    "websocket",
+    "api",
+    "testing"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@playwright/test": "^1.40.0",
+    "axios": "^0.27.2",
+    "dotenv": "^16.0.3",
+    "ws": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^18.15.0",
+    "@types/ws": "^8.5.4",
+    "allure-commandline": "^2.36.0",
+    "allure-playwright": "^3.4.3",
+    "ts-node": "^10.8.0",
+    "typescript": "^4.9.5"
+  }
+}

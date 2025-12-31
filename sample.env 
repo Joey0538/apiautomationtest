@@ -1,0 +1,17 @@
+# Rocket.Chat Server Configuration
+ROCKETCHAT_URL=http://localhost:3000
+
+# Test User 1 
+USER1_USERNAME=aaa
+USER1_PASSWORD=
+
+# Test User 2 
+USER2_USERNAME=bbb
+USER2_PASSWORD=
+
+# Test Channel
+TEST_CHANNEL_NAME=test
+
+# Test Settings
+TEST_TIMEOUT=60000
+HEADLESS_MODE=false
